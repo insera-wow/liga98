@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#092e28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elifoot 98">
+<title>Elifoot 98 · De bolso</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon180.png">
+<link rel="icon" href="./icon192.png">
+<link rel="stylesheet" href="./app.css">
+<script defer src="./emulators.js"></script>
+<script defer src="./fflate.js"></script>
+<script defer src="./touch.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<section id="home">
+ <main>
+  <div class="pitch">
+   <div class="sky"></div>
+   <div class="edition">FUTEBOL DE BOLSO</div>
+   <h1>ELIFOOT <em>98</em></h1>
+   <div class="line"></div>
+   <svg viewBox="0 0 360 101" aria-hidden="true">
+    <defs><pattern id="seats" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#10423a"/><path stroke="#568477" stroke-width="3" d="M1 2h4M11 6h3"/><path stroke="#e8f0c9" stroke-width="2" d="M7 2h2M4 6h4"/></pattern><g id="tower"><path d="M0 0v58" stroke="#769385" stroke-width="4"/><path stroke="#fffac8" stroke-width="4" stroke-dasharray="5 2" d="M-16 0h33M-16 6h33M-16 12h33"/></g></defs>
+    <use href="#tower" x="30" y="9"/><use href="#tower" x="330" y="9"/>
+    <path fill="url(#seats)" d="M0 34L60 55H300L360 34V101H0Z"/>
+    <path stroke="#85b5a0" fill="none" stroke-width="3" d="M0 34L60 55H300L360 34"/>
+    <path fill="#147442" d="M0 91L69 73H291L360 91V101H0Z"/>
+    <path stroke="#92c68b" fill="none" d="M0 94L71 76H289L360 94M180 76V101"/>
+    <ellipse cx="180" cy="92" rx="37" ry="7" fill="none" stroke="#92c68b"/>
+   </svg>
+  </div>
+  <article>
+   <div class="online"><i></i><b id="status" role="status">Conferindo arquivos…</b></div>
+   <progress id="progress" hidden></progress>
+   <button id="boot" class="accent" disabled>Preparando…</button>
+   <p id="how">No iPhone, use Compartilhar → Adicionar à Tela de Início. Abra pelo ícone ainda com internet para instalar.</p>
+   <button id="local" class="minor">Usar meu arquivo .jsdos</button>
+   <input id="file" hidden type="file">
+   <details><summary>Como jogar e salvar</summary>
+    <p>Toque para clicar. Mantenha o dedo para ver a lupa. Afaste dois dedos para ampliar e arraste para mover a tela.</p>
+    <p>Na tela do clube, toque em <b>Salvar</b> ou use <b>Elifoot → Sair</b>. Espere a confirmação antes de fechar. Na próxima vez, marque <b>Quero continuar um jogo</b> e escolha o nome gravado.</p>
+    <p>O progresso fica neste aparelho. Exporte uma cópia em Menu antes de apagar o app ou os dados do site.</p>
+    <p>Adaptação pessoal independente. Elifoot 98 de André Elias e Ricardo Correia. O pacote é obtido do <a href="https://github.com/elifoot98web/elifoot98web" target="_blank" rel="noopener">projeto web</a> ou importado de Arquivos. Nenhum jogo salvo é enviado.</p>
+    <p>Emulação <a href="https://github.com/js-dos/emulators/tree/4e49f441acfc9c2ff4b8fbb21d2c45326adb2a8c" target="_blank" rel="noopener">js-dos emulators 0.73.9</a> · <a href="./GPL-2.0.txt">GPL v2</a> · <a href="./fflate.txt">fflate</a></p>
+   </details>
+  </article>
+ </main>
+</section>
+<section id="game" hidden>
+ <div id="stage"><canvas id="display" width="640" height="480"></canvas><i id="tap" hidden></i></div>
+ <div id="hint">Toque para clicar · Segure para usar a lupa<br>Afaste dois dedos para ampliar<br>Na tela do clube, toque em Salvar para sair</div>
+ <div id="keys" hidden></div>
+ <div id="deck">
+  <div id="bar">
+   <button id="zoom" aria-label="Alternar zoom">1×</button>
+   <button id="typing" aria-label="Teclado" aria-pressed="false"><svg viewBox="0 0 24 18"><rect x="1" y="1" width="22" height="16" rx="2"/><path stroke-dasharray="2 2" d="M3 5h18M3 9h18"/><path d="M7 13h10"/></svg><small>Teclado</small></button>
+   <button id="save"><svg viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3ZM7 3v7h9V3M7 21v-7h10v7"/></svg><small>Salvar</small></button>
+   <button id="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg><small>Menu</small></button>
+  </div>
+  <div id="shortcuts"><button data-key="256">Esc</button><button data-key="258">Tab</button><button data-key="259">⌫</button><button data-key="257" class="accent">Enter ↵</button></div>
+ </div>
+</section>
+<canvas id="lens" width="300" height="170" hidden></canvas>
+<output id="notice" hidden role="status"></output>
+<dialog id="saved">
+ <div class="top"><strong id="savedTitle">Gravando…</strong></div>
+ <p id="savedText" role="status">Mantenha o aplicativo aberto.</p>
+ <button class="accent" id="reopen" disabled>Voltar ao início</button>
+ <button id="copy" class="minor" hidden>Exportar jogos</button>
+</dialog>
+<dialog id="sheet">
+ <div class="top"><strong>Elifoot 98</strong><button id="close" aria-label="Fechar">×</button></div>
+ <p id="state"></p>
+ <button id="back" class="accent">Voltar ao jogo</button>
+ <div class="row"><button id="fit">Ajustar tela</button><button id="sound">Som desligado</button></div>
+ <div class="row"><button id="backup">Exportar jogos</button><button id="restore">Importar jogos</button></div>
+ <input type="file" hidden id="import">
+ <p>No clube, toque em <b>Salvar</b> ou use <b>Elifoot → Sair</b>. Aguarde a confirmação. O botão Exportar jogos cria um ZIP com as carreiras já gravadas.</p>
+ <p>Na tela do jogo, segure para usar a lupa. Arraste quando estiver ampliado. Girar o iPhone dá mais espaço ao campo.</p>
+ <button id="restart" class="minor">Reiniciar o emulador</button>
+</dialog>
+</body>
+</html>
