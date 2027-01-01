@@ -1,4 +1,4 @@
-const version='e3eb1311a1e4a1aa'
+const version='2d1680ac6ca844cd'
 const assets=["index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"]
 const scope=new URL(self.registration.scope)
 const prefix='minha-liga98:'+scope.pathname+':'
