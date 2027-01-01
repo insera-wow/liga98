@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Minha Liga 98 · Clássico",
+  "short_name": "Liga 98 Retro",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15665e",
+  "theme_color": "#103779",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
